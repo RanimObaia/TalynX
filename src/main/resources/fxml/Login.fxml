@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.emploi.ui.controllers.LoginController"
+            style="-fx-background-color: #080d14;">
+
+    <center>
+        <HBox alignment="CENTER" style="-fx-background-color: #080d14;">
+
+            <!-- Left decorative panel -->
+            <VBox alignment="CENTER" prefWidth="420" prefHeight="700"
+                  style="-fx-background-color: #0d1520; -fx-padding: 60;">
+                <VBox spacing="32" alignment="CENTER_LEFT">
+                    <Label text="🎓"
+                           style="-fx-font-size: 48px;"/>
+                    <VBox spacing="12">
+                        <Label text="TalynX"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="TalynX — Préparez votre carrière avec l'IA"
+                               wrapText="true"
+                               style="-fx-font-size: 16px; -fx-text-fill: #475569;"/>
+                    </VBox>
+
+                    <!-- Feature pills -->
+                    <VBox spacing="14">
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="✦" style="-fx-text-fill: #06b6d4; -fx-font-size: 14px;"/>
+                            <Label text="Créez des CVs professionnels"
+                                   style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                        </HBox>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="✦" style="-fx-text-fill: #06b6d4; -fx-font-size: 14px;"/>
+                            <Label text="Explorez des offres d'emploi"
+                                   style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                        </HBox>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="✦" style="-fx-text-fill: #06b6d4; -fx-font-size: 14px;"/>
+                            <Label text="IA Gemini pour booster votre profil"
+                                   style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                        </HBox>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="✦" style="-fx-text-fill: #06b6d4; -fx-font-size: 14px;"/>
+                            <Label text="Préparez vos entretiens"
+                                   style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <!-- Right form panel -->
+            <VBox alignment="CENTER" prefWidth="480" prefHeight="700"
+                  style="-fx-background-color: #080d14; -fx-padding: 60;">
+
+                <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE"
+                         prefWidth="380">
+
+                    <!-- ── LOGIN TAB ── -->
+                    <Tab text="Connexion">
+                        <VBox spacing="20" style="-fx-padding: 32 0 0 0;">
+
+                            <VBox spacing="6">
+                                <Label text="Bon retour 👋"
+                                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                                <Label text="Connectez-vous à votre espace"
+                                       style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Identifiant"
+                                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                <TextField fx:id="loginUsernameField"
+                                           promptText="Nom d'utilisateur ou email"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Mot de passe"
+                                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                <PasswordField fx:id="loginPasswordField"
+                                               promptText="••••••••"/>
+                            </VBox>
+
+                            <Label fx:id="loginErrorLabel" text=""
+                                   wrapText="true"
+                                   style="-fx-text-fill: #ef4444; -fx-font-size: 12px; -fx-background-color: rgba(239,68,68,0.1); -fx-padding: 8 12; -fx-background-radius: 6;"/>
+
+                            <Button text="Se connecter →" onAction="#handleLogin"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #06b6d4; -fx-text-fill: #080d14; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.4), 12, 0, 0, 4);"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- ── REGISTER TAB ── -->
+                    <Tab text="Inscription">
+                        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;">
+                            <VBox spacing="16" style="-fx-padding: 32 0 0 0;">
+
+                                <VBox spacing="6">
+                                    <Label text="Créer un compte ✨"
+                                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                                    <Label text="Commencez votre parcours professionnel"
+                                           style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Nom complet"
+                                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                    <TextField fx:id="regFullNameField" promptText="ex: Alice Martin"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Nom d'utilisateur *"
+                                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                    <TextField fx:id="regUsernameField" promptText="ex: alice_martin"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Email *"
+                                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                    <TextField fx:id="regEmailField" promptText="alice@example.com"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Mot de passe *"
+                                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                    <PasswordField fx:id="regPasswordField" promptText="Min. 6 caractères"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Confirmer *"
+                                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+                                    <PasswordField fx:id="regConfirmPasswordField" promptText="Confirmer le mot de passe"/>
+                                </VBox>
+
+                                <Label fx:id="regErrorLabel" text=""
+                                       wrapText="true"
+                                       style="-fx-text-fill: #ef4444; -fx-font-size: 12px;"/>
+
+                                <Button text="Créer mon compte →" onAction="#handleRegister"
+                                        maxWidth="Infinity"
+                                        style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.4), 12, 0, 0, 4);"/>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

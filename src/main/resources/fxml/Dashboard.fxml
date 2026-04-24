@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.emploi.ui.controllers.DashboardController"
+            prefWidth="1200" prefHeight="760"
+            style="-fx-background-color: #080d14;">
+
+    <left>
+        <VBox prefWidth="240"
+              style="-fx-background-color: #0d1520; -fx-border-color: transparent #1e3050 transparent transparent; -fx-border-width: 0 1 0 0;">
+
+            <!-- Brand -->
+            <VBox alignment="CENTER_LEFT"
+                  style="-fx-padding: 24 20 18 20; -fx-background-color: #0a1525; -fx-border-color: transparent transparent #1e3050 transparent; -fx-border-width: 0 0 1 0;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="&#127891;" style="-fx-font-size: 24px;"/>
+                    <VBox spacing="2">
+                        <Label text="TalynX"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="TalynX — Votre carriere, propulsee par l'IA"
+                               style="-fx-font-size: 10px; -fx-text-fill: #475569;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- User card -->
+            <VBox style="-fx-padding: 14 18; -fx-border-color: transparent transparent #1e3050 transparent; -fx-border-width: 0 0 1 0;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="&#128100;"
+                           style="-fx-font-size: 22px; -fx-background-color: #162032; -fx-padding: 7; -fx-background-radius: 50;"/>
+                    <VBox spacing="4">
+                        <Label fx:id="userNameLabel" text="Utilisateur"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label fx:id="userEmailLabel" text="email"
+                               style="-fx-font-size: 10px; -fx-text-fill: #475569;"/>
+                        <Label fx:id="userRoleLabel" text="CANDIDAT"
+                               style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Nav label -->
+            <Label text="NAVIGATION"
+                   style="-fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #334155; -fx-padding: 16 20 4 20;"/>
+
+            <!-- Nav buttons -->
+            <VBox spacing="2" style="-fx-padding: 0 10;" VBox.vgrow="ALWAYS">
+
+                <Button fx:id="cvMenuBtn" text="&#128196;   Mes CVs" onAction="#showCVView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-width: 0;"/>
+
+                <Button text="&#128188;   Offres d emploi" onAction="#showJobOffersView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-width: 0;"/>
+
+                <Button text="&#128140;   Candidatures" onAction="#showApplicationsView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-width: 0;"/>
+
+                <Button fx:id="aiMenuBtn" text="&#10024;   Outils IA" onAction="#showAIView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: rgba(6,182,212,0.08); -fx-text-fill: #06b6d4; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-color: #0e3a4a; -fx-border-width: 1; -fx-border-radius: 8;"/>
+
+                <Button fx:id="aiChatMenuBtn" text="&#129302;   Assistant IA" onAction="#showAIChatView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: rgba(124,58,237,0.1); -fx-text-fill: #a78bfa; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-color: rgba(124,58,237,0.2); -fx-border-width: 1; -fx-border-radius: 8;"/>
+
+                <Button text="&#128100;   Mon profil" onAction="#showProfileView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-width: 0;"/>
+
+                <Button fx:id="adminMenuBtn" text="&#9881;   Administration" onAction="#showAdminView"
+                        maxWidth="Infinity" alignment="CENTER_LEFT"
+                        visible="false" managed="false"
+                        style="-fx-background-color: rgba(245,158,11,0.1); -fx-text-fill: #f59e0b; -fx-font-size: 13px; -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-color: rgba(245,158,11,0.2); -fx-border-width: 1; -fx-border-radius: 8;"/>
+            </VBox>
+
+            <Label text="v1.0.0 - TalynX"
+                   style="-fx-font-size: 10px; -fx-text-fill: #253a5c; -fx-padding: 6 20;"/>
+
+            <Button text="&#128682;   Deconnexion" onAction="#handleLogout"
+                    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color: rgba(239,68,68,0.08); -fx-text-fill: #f87171; -fx-font-size: 13px; -fx-padding: 12 24; -fx-cursor: hand; -fx-border-color: rgba(239,68,68,0.15); -fx-border-width: 1 0 0 0;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #080d14;"/>
+    </center>
+</BorderPane>

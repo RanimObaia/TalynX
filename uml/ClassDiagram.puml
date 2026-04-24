@@ -1,0 +1,418 @@
+@startuml ClassDiagram_TalynX
+
+!theme plain
+skinparam backgroundColor #0d1117
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam roundcorner 8
+
+skinparam class {
+    BackgroundColor #111927
+    BorderColor #253a5c
+    FontColor #e2e8f0
+    HeaderBackgroundColor #162032
+    HeaderFontColor #06b6d4
+    HeaderFontSize 13
+    HeaderFontStyle bold
+    AttributeFontColor #94a3b8
+    AttributeFontSize 10
+    StereotypeFontColor #475569
+    StereotypeFontSize 9
+}
+
+skinparam package {
+    BackgroundColor #0a1020
+    BorderColor #1e3050
+    FontColor #06b6d4
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #64748b
+skinparam ArrowFontSize 9
+skinparam NoteBackgroundColor #162032
+skinparam NoteBorderColor #253a5c
+skinparam NoteFontColor #94a3b8
+skinparam NoteFontSize 10
+
+title \n  Diagramme de Classes — TalynX\n  Architecture en couches (UI · Services · DAO · Models)\n
+
+' ╔══════════════════════════════════════════════════════════╗
+' ║                      MODELS                              ║
+' ╚══════════════════════════════════════════════════════════╝
+package "models" {
+
+    class User <<entity>> {
+        - id : int
+        - username : String
+        - email : String
+        - passwordHash : String
+        - fullName : String
+        - phone : String
+        - address : String
+        - role : String
+        - createdAt : LocalDateTime
+        + getters() / setters()
+    }
+
+    class CV <<entity>> {
+        - id : int
+        - userId : int
+        - title : String
+        - summary : String
+        - education : String
+        - experience : String
+        - languages : String
+        - hobbies : String
+        - skills : List<Skill>
+        - createdAt : LocalDateTime
+        - updatedAt : LocalDateTime
+        + getters() / setters()
+    }
+
+    class Skill <<entity>> {
+        - id : int
+        - cvId : int
+        - skillName : String
+        - level : String
+        + getters() / setters()
+    }
+
+    class JobOffer <<entity>> {
+        - id : int
+        - title : String
+        - company : String
+        - location : String
+        - description : String
+        - requiredSkills : String
+        - salaryRange : String
+        - contractType : String
+        - postedBy : int
+        - createdAt : LocalDateTime
+        + getters() / setters()
+    }
+
+    class Application <<entity>> {
+        - id : int
+        - cvId : int
+        - jobOfferId : int
+        - userId : int
+        - status : String
+        - appliedAt : LocalDateTime
+        - notes : String
+        ' transient join fields
+        - cvTitle : String
+        - jobTitle : String
+        - company : String
+        + getters() / setters()
+    }
+}
+
+' ╔══════════════════════════════════════════════════════════╗
+' ║                      DAO LAYER                           ║
+' ╚══════════════════════════════════════════════════════════╝
+package "dao" {
+
+    class UserDAO <<dao>> {
+        + save(user) : User
+        + findByUsername(u) : Optional<User>
+        + findByEmail(e) : Optional<User>
+        + findById(id) : Optional<User>
+        + findAll() : List<User>
+        + updateProfile(user) : void
+        + updatePassword(id, hash) : void
+        + updateRole(id, role) : void
+        + delete(id) : void
+        + countByRole(role) : int
+    }
+
+    class CVDAO <<dao>> {
+        + save(cv) : CV
+        + findByUserId(id) : List<CV>
+        + findById(id) : Optional<CV>
+        + update(cv) : void
+        + delete(id) : void
+        + countTotal() : int
+    }
+
+    class SkillDAO <<dao>> {
+        + save(skill) : Skill
+        + findByCvId(id) : List<Skill>
+        + deleteByCvId(id) : void
+        + delete(id) : void
+    }
+
+    class JobOfferDAO <<dao>> {
+        + save(offer) : JobOffer
+        + findAll() : List<JobOffer>
+        + findById(id) : Optional<JobOffer>
+        + search(keyword) : List<JobOffer>
+        + delete(id) : void
+        + countTotal() : int
+    }
+
+    class ApplicationDAO <<dao>> {
+        + save(app) : Application
+        + findByUserId(id) : List<Application>
+        + findByRecruiterUserId(id) : List<Application>
+        + findAll() : List<Application>
+        + updateStatus(id, status) : void
+        + delete(id) : void
+        + countTotal() : int
+        + countByStatus(status) : int
+    }
+}
+
+' ╔══════════════════════════════════════════════════════════╗
+' ║                    SERVICES LAYER                        ║
+' ╚══════════════════════════════════════════════════════════╝
+package "services" {
+
+    class UserService <<service>> {
+        - userDAO : UserDAO
+        + register(username, email, pwd, name) : User
+        + login(usernameOrEmail, pwd) : User
+        + logout() : void
+        + updateProfile(user) : void
+        + changePassword(user, old, new) : void
+    }
+
+    class CVService <<service>> {
+        - cvDAO : CVDAO
+        - skillDAO : SkillDAO
+        + createCV(cv, skills) : CV
+        + getCVsForUser(userId) : List<CV>
+        + getCVById(id) : Optional<CV>
+        + updateCV(cv, skills) : void
+        + deleteCV(id) : void
+    }
+
+    class JobOfferService <<service>> {
+        - jobOfferDAO : JobOfferDAO
+        + createOffer(offer) : JobOffer
+        + getAllOffers() : List<JobOffer>
+        + searchOffers(keyword) : List<JobOffer>
+        + deleteOffer(id) : void
+    }
+
+    class ApplicationService <<service>> {
+        - applicationDAO : ApplicationDAO
+        + apply(userId, cvId, offerId, notes) : Application
+        + getApplicationsForCurrentUser() : List<Application>
+        + updateStatus(id, status) : void
+        + deleteApplication(id) : void
+    }
+
+    class AdminService <<service>> {
+        - userDAO : UserDAO
+        - cvDAO : CVDAO
+        - jobOfferDAO : JobOfferDAO
+        - appDAO : ApplicationDAO
+        + getAllUsers() : List<User>
+        + changeUserRole(id, role) : void
+        + deleteUser(id) : void
+        + getTotalUsers() : int
+        + getTotalCVs() : int
+        + getTotalOffers() : int
+        + getTotalApplications() : int
+    }
+
+    class GeminiAIService <<service>> {
+        - GEMINI_API_KEY : String
+        - API_URL : String
+        + improveCVSummary(summary, skills) : String
+        + suggestMissingSkills(skills, jobTitle) : String
+        + generateInterviewQuestions(jobTitle, skills) : String
+        + chat(message, history) : String
+        - callGemini(prompt) : String
+        - parseGeminiResponse(json) : String
+    }
+
+    class PDFExportService <<service>> {
+        + exportToPDF(cv, user, filePath) : void
+        - addHeader(doc, cv, user) : void
+        - addSection(doc, title, content) : void
+        - addSkillsSection(doc, cv) : void
+        - addFooter(doc, cv) : void
+    }
+}
+
+' ╔══════════════════════════════════════════════════════════╗
+' ║                    UTILITIES                             ║
+' ╚══════════════════════════════════════════════════════════╝
+package "utils" {
+
+    class DatabaseConnection <<singleton>> {
+        - instance : Connection
+        - URL : String
+        - USER : String
+        - PASSWORD : String
+        + getInstance() : Connection
+        + close() : void
+    }
+
+    class SessionManager <<singleton>> {
+        - instance : SessionManager
+        - currentUser : User
+        + getInstance() : SessionManager
+        + getCurrentUser() : User
+        + setCurrentUser(user) : void
+        + isLoggedIn() : boolean
+        + logout() : void
+    }
+
+    class PasswordUtil <<utility>> {
+        + hash(plain) : String
+        + verify(plain, hash) : boolean
+    }
+
+    class AlertUtil <<utility>> {
+        + showInfo(title, msg) : void
+        + showError(title, msg) : void
+        + showWarning(title, msg) : void
+        + showConfirm(title, msg) : boolean
+    }
+}
+
+' ╔══════════════════════════════════════════════════════════╗
+' ║                 UI CONTROLLERS                           ║
+' ╚══════════════════════════════════════════════════════════╝
+package "ui.controllers" {
+
+    class LoginController {
+        - userService : UserService
+        + handleLogin() : void
+        + handleRegister() : void
+    }
+
+    class DashboardController {
+        + initialize() : void
+        + showCVView() : void
+        + showJobOffersView() : void
+        + showApplicationsView() : void
+        + showAIView() : void
+        + showAIChatView() : void
+        + showAdminView() : void
+        + handleLogout() : void
+    }
+
+    class CVController {
+        - cvService : CVService
+        - pdfService : PDFExportService
+        + handleNewCV() : void
+        + handleSaveCV() : void
+        + handleDeleteCV() : void
+        + handleExportPDF() : void
+        + handleAddSkill() : void
+    }
+
+    class JobOffersController {
+        - jobOfferService : JobOfferService
+        - applicationService : ApplicationService
+        - cvService : CVService
+        + handleSearch() : void
+        + handleApply() : void
+        + handleAddOffer() : void
+        + handleDeleteOffer() : void
+        - configureForRole() : void
+    }
+
+    class ApplicationsController {
+        - appService : ApplicationService
+        + handleUpdateStatus() : void
+        + handleDeleteApplication() : void
+        - configureForRole() : void
+    }
+
+    class AIController {
+        - cvService : CVService
+        - aiService : GeminiAIService
+        + handleImproveSummary() : void
+        + handleSuggestSkills() : void
+        + handleGenerateQuestions() : void
+        + handleApplyImprovedSummary() : void
+    }
+
+    class AIChatController {
+        - aiService : GeminiAIService
+        - conversationHistory : List<String>
+        + handleSend() : void
+        + handleClearChat() : void
+        - addUserMessage(text) : void
+        - addBotMessage(text) : void
+    }
+
+    class AdminController {
+        - adminService : AdminService
+        + handleChangeRole() : void
+        + handleDeleteUser() : void
+        + handleRefresh() : void
+        - loadStats() : void
+    }
+
+    class ProfileController {
+        - userService : UserService
+        + handleSaveProfile() : void
+        + handleChangePassword() : void
+    }
+}
+
+' ══════════════════════════════════════════════════════════
+' MODEL ASSOCIATIONS
+' ══════════════════════════════════════════════════════════
+User        "1" *-- "0..*" CV          : owns >
+CV          "1" *-- "0..*" Skill       : has >
+User        "1" *-- "0..*" Application : submits >
+JobOffer    "1" *-- "0..*" Application : receives >
+CV          "1" *-- "0..*" Application : used in >
+
+' ══════════════════════════════════════════════════════════
+' DAO → DATABASE
+' ══════════════════════════════════════════════════════════
+UserDAO        ..> DatabaseConnection : <<use>>
+CVDAO          ..> DatabaseConnection : <<use>>
+SkillDAO       ..> DatabaseConnection : <<use>>
+JobOfferDAO    ..> DatabaseConnection : <<use>>
+ApplicationDAO ..> DatabaseConnection : <<use>>
+
+' ══════════════════════════════════════════════════════════
+' SERVICES → DAO
+' ══════════════════════════════════════════════════════════
+UserService        *-- UserDAO
+CVService          *-- CVDAO
+CVService          *-- SkillDAO
+JobOfferService    *-- JobOfferDAO
+ApplicationService *-- ApplicationDAO
+AdminService       *-- UserDAO
+AdminService       *-- CVDAO
+AdminService       *-- JobOfferDAO
+AdminService       *-- ApplicationDAO
+
+' ══════════════════════════════════════════════════════════
+' SERVICES → UTILS
+' ══════════════════════════════════════════════════════════
+UserService ..> PasswordUtil   : <<use>>
+UserService ..> SessionManager : <<use>>
+ApplicationService ..> SessionManager : <<use>>
+DashboardController ..> SessionManager : <<use>>
+
+' ══════════════════════════════════════════════════════════
+' CONTROLLERS → SERVICES
+' ══════════════════════════════════════════════════════════
+LoginController       *-- UserService
+CVController          *-- CVService
+CVController          *-- PDFExportService
+JobOffersController   *-- JobOfferService
+JobOffersController   *-- ApplicationService
+JobOffersController   *-- CVService
+ApplicationsController *-- ApplicationService
+AIController          *-- CVService
+AIController          *-- GeminiAIService
+AIChatController      *-- GeminiAIService
+AdminController       *-- AdminService
+ProfileController     *-- UserService
+
+@enduml

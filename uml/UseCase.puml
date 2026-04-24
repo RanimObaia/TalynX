@@ -1,0 +1,202 @@
+@startuml UseCase_TalynX
+
+!theme plain
+skinparam backgroundColor #0d1117
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+skinparam actor {
+    BackgroundColor #1e3a5f
+    BorderColor #06b6d4
+    FontColor #e2e8f0
+    FontSize 13
+    FontStyle bold
+}
+
+skinparam usecase {
+    BackgroundColor #111927
+    BorderColor #253a5c
+    FontColor #e2e8f0
+    FontSize 11
+    ArrowColor #475569
+}
+
+skinparam package {
+    BackgroundColor #0d1520
+    BorderColor #1e3050
+    FontColor #06b6d4
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam ArrowColor #475569
+skinparam ArrowFontColor #94a3b8
+skinparam ArrowFontSize 10
+skinparam NoteBackgroundColor #162032
+skinparam NoteBorderColor #253a5c
+skinparam NoteFontColor #94a3b8
+
+title \n  Diagramme de Cas d'Utilisation — TalynX\n  Système de gestion de préparation à l'emploi\n
+
+' ═══════════════════════════════════════
+' ACTORS
+' ═══════════════════════════════════════
+actor "Candidat" as Candidat #1a3a2a
+actor "Recruteur" as Recruteur #1a2a3a
+actor "Admin"     as Admin     #3a2a1a
+actor "Gemini IA" as AI        #2a1a3a
+
+' ═══════════════════════════════════════
+' AUTHENTICATION PACKAGE
+' ═══════════════════════════════════════
+package "Authentification" {
+    usecase "S'inscrire"           as UC_Register
+    usecase "Se connecter"         as UC_Login
+    usecase "Se déconnecter"       as UC_Logout
+}
+
+' ═══════════════════════════════════════
+' PROFILE PACKAGE
+' ═══════════════════════════════════════
+package "Gestion du profil" {
+    usecase "Modifier son profil"      as UC_Profile
+    usecase "Changer mot de passe"     as UC_Password
+}
+
+' ═══════════════════════════════════════
+' CV PACKAGE
+' ═══════════════════════════════════════
+package "Gestion des CVs" {
+    usecase "Créer un CV"              as UC_CreateCV
+    usecase "Modifier un CV"           as UC_EditCV
+    usecase "Supprimer un CV"          as UC_DeleteCV
+    usecase "Exporter en PDF"          as UC_ExportPDF
+    usecase "Gérer les compétences"    as UC_Skills
+}
+
+' ═══════════════════════════════════════
+' JOB OFFERS PACKAGE
+' ═══════════════════════════════════════
+package "Offres d'emploi" {
+    usecase "Consulter les offres"     as UC_ViewOffers
+    usecase "Rechercher des offres"    as UC_SearchOffers
+    usecase "Publier une offre"        as UC_AddOffer
+    usecase "Supprimer une offre"      as UC_DeleteOffer
+    usecase "Postuler à une offre"     as UC_Apply
+}
+
+' ═══════════════════════════════════════
+' APPLICATIONS PACKAGE
+' ═══════════════════════════════════════
+package "Gestion des candidatures" {
+    usecase "Voir ses candidatures"    as UC_ViewApps
+    usecase "Changer le statut"        as UC_UpdateStatus
+    usecase "Supprimer candidature"    as UC_DeleteApp
+}
+
+' ═══════════════════════════════════════
+' AI PACKAGE
+' ═══════════════════════════════════════
+package "Intelligence Artificielle" {
+    usecase "Améliorer le résumé CV"   as UC_ImproveCV
+    usecase "Suggérer compétences"     as UC_SuggestSkills
+    usecase "Générer questions\nd'entretien" as UC_GenQuestions
+    usecase "Chat avec l'assistant IA" as UC_Chat
+}
+
+' ═══════════════════════════════════════
+' ADMIN PACKAGE
+' ═══════════════════════════════════════
+package "Administration" {
+    usecase "Voir statistiques"        as UC_Stats
+    usecase "Gérer les utilisateurs"   as UC_ManageUsers
+    usecase "Changer rôle utilisateur" as UC_ChangeRole
+    usecase "Supprimer utilisateur"    as UC_DeleteUser
+}
+
+' ═══════════════════════════════════════
+' CANDIDAT RELATIONS
+' ═══════════════════════════════════════
+Candidat --> UC_Register
+Candidat --> UC_Login
+Candidat --> UC_Logout
+Candidat --> UC_Profile
+Candidat --> UC_Password
+Candidat --> UC_CreateCV
+Candidat --> UC_EditCV
+Candidat --> UC_DeleteCV
+Candidat --> UC_ExportPDF
+Candidat --> UC_ViewOffers
+Candidat --> UC_SearchOffers
+Candidat --> UC_Apply
+Candidat --> UC_ViewApps
+Candidat --> UC_ImproveCV
+Candidat --> UC_SuggestSkills
+Candidat --> UC_GenQuestions
+Candidat --> UC_Chat
+
+' ═══════════════════════════════════════
+' RECRUTEUR RELATIONS
+' ═══════════════════════════════════════
+Recruteur --> UC_Login
+Recruteur --> UC_Logout
+Recruteur --> UC_Profile
+Recruteur --> UC_ViewOffers
+Recruteur --> UC_SearchOffers
+Recruteur --> UC_AddOffer
+Recruteur --> UC_DeleteOffer
+Recruteur --> UC_ViewApps
+Recruteur --> UC_UpdateStatus
+Recruteur --> UC_DeleteApp
+
+' ═══════════════════════════════════════
+' ADMIN RELATIONS
+' ═══════════════════════════════════════
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_Stats
+Admin --> UC_ManageUsers
+Admin --> UC_ChangeRole
+Admin --> UC_DeleteUser
+Admin --> UC_UpdateStatus
+Admin --> UC_ViewApps
+Admin --> UC_CreateCV
+Admin --> UC_Chat
+
+' ═══════════════════════════════════════
+' AI RELATIONS
+' ═══════════════════════════════════════
+AI --> UC_ImproveCV
+AI --> UC_SuggestSkills
+AI --> UC_GenQuestions
+AI --> UC_Chat
+
+' ═══════════════════════════════════════
+' INCLUDE / EXTEND
+' ═══════════════════════════════════════
+UC_CreateCV  .> UC_Skills       : <<include>>
+UC_EditCV    .> UC_Skills       : <<include>>
+UC_Apply     .> UC_ViewOffers   : <<include>>
+UC_ImproveCV .> UC_Chat         : <<extend>>
+
+' ═══════════════════════════════════════
+' NOTES
+' ═══════════════════════════════════════
+note right of Recruteur
+  Peut uniquement voir et gérer
+  les candidatures reçues sur
+  ses propres offres
+end note
+
+note right of Admin
+  Accès complet à toutes
+  les fonctionnalités
+  + panneau d'administration
+end note
+
+note bottom of AI
+  API Gemini (gemini-2.5-flash)
+  Appels HTTP REST
+end note
+
+@enduml

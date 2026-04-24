@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.emploi.ui.controllers.JobOffersController"
+           dividerPositions="0.42" prefWidth="960" prefHeight="720"
+           style="-fx-background-color: #080d14;">
+
+    <!-- LEFT panel -->
+    <VBox spacing="14" style="-fx-padding: 24; -fx-background-color: #0d1520; -fx-border-color: transparent #1e3050 transparent transparent; -fx-border-width: 0 1 0 0;">
+
+        <VBox spacing="2">
+            <Label text="Offres d'emploi"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+            <Label text="Explorez les opportunites"
+                   style="-fx-font-size: 11px; -fx-text-fill: #475569;"/>
+        </VBox>
+
+        <!-- Search bar -->
+        <HBox spacing="8">
+            <TextField fx:id="searchField"
+                       promptText="Rechercher poste, entreprise..."
+                       HBox.hgrow="ALWAYS"/>
+            <Button text="Chercher" onAction="#handleSearch"
+                    style="-fx-background-color: #06b6d4; -fx-text-fill: #080d14; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <TableView fx:id="offersTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTitle"    text="POSTE"      prefWidth="140"/>
+                <TableColumn fx:id="colCompany"  text="ENTREPRISE" prefWidth="110"/>
+                <TableColumn fx:id="colLocation" text="LIEU"       prefWidth="80"/>
+                <TableColumn fx:id="colContract" text="CONTRAT"    prefWidth="70"/>
+            </columns>
+            <placeholder>
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="Aucune offre disponible"
+                           style="-fx-text-fill: #334155;"/>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <Button fx:id="deleteOfferBtn" text="Supprimer l'offre selectionnee" onAction="#handleDeleteOffer"
+                maxWidth="Infinity"
+                style="-fx-background-color: rgba(239,68,68,0.1); -fx-text-fill: #f87171; -fx-padding: 9; -fx-background-radius: 8; -fx-border-color: rgba(239,68,68,0.2); -fx-border-width: 1; -fx-border-radius: 8; -fx-cursor: hand;"/>
+    </VBox>
+
+    <!-- RIGHT panel -->
+    <ScrollPane fitToWidth="true"
+                style="-fx-background: #080d14; -fx-background-color: #080d14;">
+        <VBox spacing="16" style="-fx-padding: 24; -fx-background-color: #080d14;">
+
+            <!-- Detail card -->
+            <VBox spacing="12"
+                  style="-fx-background-color: #111927; -fx-padding: 20; -fx-background-radius: 12; -fx-border-color: #1e3050; -fx-border-width: 1; -fx-border-radius: 12;">
+                <Label text="DETAIL DE L'OFFRE"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #06b6d4;"/>
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Poste"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <Label fx:id="detailTitle"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"
+                           style="-fx-text-fill: #e2e8f0; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <Label text="Entreprise"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <Label fx:id="detailCompany"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"
+                           style="-fx-text-fill: #cbd5e1;"/>
+                    <Label text="Lieu"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <Label fx:id="detailLocation"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"
+                           style="-fx-text-fill: #cbd5e1;"/>
+                    <Label text="Contrat"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <Label fx:id="detailContract"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"
+                           style="-fx-text-fill: #10b981; -fx-font-weight: bold;"/>
+                    <Label text="Salaire"
+                           GridPane.columnIndex="0" GridPane.rowIndex="4"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <Label fx:id="detailSalary"
+                           GridPane.columnIndex="1" GridPane.rowIndex="4"
+                           style="-fx-text-fill: #f59e0b; -fx-font-weight: bold;"/>
+                </GridPane>
+                <VBox spacing="6">
+                    <Label text="DESCRIPTION"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <TextArea fx:id="detailDescription" editable="false"
+                              prefRowCount="3" wrapText="true"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text="COMPETENCES REQUISES"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <TextArea fx:id="detailRequiredSkills" editable="false"
+                              prefRowCount="2" wrapText="true"/>
+                </VBox>
+            </VBox>
+
+            <!-- Apply card -->
+            <VBox spacing="12"
+                  style="-fx-background-color: #0a1e35; -fx-padding: 20; -fx-background-radius: 12; -fx-border-color: #0e3a4a; -fx-border-width: 1; -fx-border-radius: 12;">
+                <Label text="POSTULER"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #06b6d4;"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="CV :"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <ComboBox fx:id="cvComboBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+                <TextArea fx:id="applyNotesArea"
+                          promptText="Message de motivation (optionnel)..."
+                          prefRowCount="3" wrapText="true"/>
+                <Button text="Envoyer ma candidature" onAction="#handleApply"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #06b6d4; -fx-text-fill: #080d14; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 9; -fx-cursor: hand;"/>
+            </VBox>
+
+            <!-- Add offer card -->
+            <VBox fx:id="addOfferPanel" spacing="12"
+                  style="-fx-background-color: #111927; -fx-padding: 20; -fx-background-radius: 12; -fx-border-color: #1e3050; -fx-border-width: 1; -fx-border-radius: 12;">
+                <Label text="PUBLIER UNE OFFRE"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #06b6d4;"/>
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <TextField fx:id="newTitleField" promptText="Titre du poste *"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="newCompanyField" promptText="Entreprise *"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <TextField fx:id="newLocationField" promptText="Lieu"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="newContractCombo"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"
+                              maxWidth="Infinity"/>
+                    <TextField fx:id="newSalaryField" promptText="Fourchette salaire"
+                               GridPane.columnIndex="0" GridPane.rowIndex="2"
+                               GridPane.columnSpan="2" maxWidth="Infinity"/>
+                </GridPane>
+                <TextArea fx:id="newDescriptionArea"
+                          promptText="Description du poste..."
+                          prefRowCount="3" wrapText="true"/>
+                <TextArea fx:id="newRequiredSkillsArea"
+                          promptText="Competences requises (Java, Python, SQL...)"
+                          prefRowCount="2" wrapText="true"/>
+                <Button text="Publier l'offre" onAction="#handleAddOffer"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 9; -fx-cursor: hand;"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</SplitPane>
